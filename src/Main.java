@@ -19,20 +19,20 @@ public class Main {
             System.out.println("4. Delete Contact");
             System.out.println("5. Update Contact");
             System.out.println("6. Exit");
-            int userInput = input.nextInt(); input.nextLine();
-            if (userInput == 1) {
+            int choice = userInput(input);
+            if (choice == 1) {
                 contactBook.viewContacts();
-            } else if (userInput == 2) {
+            } else if (choice == 2) {
                 addContact(contactBook);
-            } else if (userInput == 3) {
+            } else if (choice == 3) {
                 System.out.println("Enter the name you wish to search for");
                 String searchName = input.nextLine();
                 contactBook.searchContact(searchName);
-            } else if  (userInput == 4) {
+            } else if  (choice == 4) {
                 System.out.println("Enter the name you wish to remove.");
                 String removeName = input.nextLine();
                 contactBook.removeContact(removeName);
-            } else if (userInput == 5) {
+            } else if (choice == 5) {
                 System.out.println("Enter the name you wish to update.");
                 String updateName = input.nextLine();
                 Contact contactToBeUpdated = contactBook.findContact(updateName);
@@ -43,24 +43,24 @@ public class Main {
                     System.out.println("3. Email.");
                     System.out.println("4. Phone number.");
                     System.out.println("5. Tag.");
-                    int userChoice = input.nextInt(); input.nextLine();
-                    if (userChoice == 1) {
+                    int updateChoice = userInput(input);
+                    if (updateChoice == 1) {
                         System.out.println("Enter new first name");
                         contactToBeUpdated.setFirstName(input.nextLine());
                         System.out.println("First name updated successfully.");
-                    } else if (userChoice == 2) {
+                    } else if (updateChoice == 2) {
                         System.out.println("Enter new last name");
                         contactToBeUpdated.setLastName(input.nextLine());
                         System.out.println("Last name updated successfully.");
-                    } else if (userChoice == 3) {
+                    } else if (updateChoice == 3) {
                         System.out.println("Enter new email");
                         contactToBeUpdated.setEmail(input.nextLine());
                         System.out.println("Email updated successfully.");
-                    } else  if (userChoice == 4) {
+                    } else  if (updateChoice == 4) {
                         System.out.println("Enter phone number");
                         contactToBeUpdated.setPhone(input.nextLine());
                         System.out.println("Phone number updated successfully.");
-                    }  else if (userChoice == 5) {
+                    }  else if (updateChoice == 5) {
                         System.out.println("Enter new tag");
                         contactToBeUpdated.setTag(input.nextLine());
                         System.out.println("Tag updated successfully.");
@@ -101,6 +101,20 @@ public class Main {
             }
 
         } while (true);
+    }
+
+    public static int userInput(Scanner input) {
+        while (true) {
+            int userChoice;
+            try {
+                userChoice = input.nextInt(); input.nextLine();
+                return userChoice;
+            } catch (Exception e) {
+                System.out.println("Invalid input");
+                input.nextLine();
+            }
+
+        }
     }
 }
 
