@@ -28,10 +28,10 @@ public class ContactBook {
         }
     }
 
-    public void searchContact(String firstName) {
+    public void searchContact(String name) {
         boolean foundAMatch = false;
         for (Contact contact : contacts) {
-            if (firstName.equals(contact.getFirstName())) {
+            if (name.equalsIgnoreCase(contact.getFirstName()) || name.equalsIgnoreCase(contact.getLastName())) {
                 foundAMatch = true;
                 System.out.println("Found A match");
                 System.out.println(contact.getFirstName() + " " + contact.getLastName());

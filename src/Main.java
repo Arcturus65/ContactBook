@@ -94,12 +94,17 @@ public class Main {
             contactBook.addContact(new Contact(firstName, lastName, email, phone, tag));
             System.out.println("Do you want to add more contacts?");
             String addMore = input.nextLine();
-            if (addMore.equalsIgnoreCase("yes")) {
-                continue;
-            } else  {
+            while (true) {
+                if (addMore.equalsIgnoreCase("yes") || addMore.equalsIgnoreCase("no")) {
+                    break;
+                } else {
+                    System.out.println("Please type a yes or a no.");
+                    addMore = input.nextLine();
+                }
+            }
+            if  (addMore.equalsIgnoreCase("no")) {
                 break;
             }
-
         } while (true);
     }
 
